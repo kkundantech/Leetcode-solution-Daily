@@ -12,13 +12,13 @@ public:
     //    }
     //    return j+1;
 
-    int j = 0; // val manage krta hai
-    for(int i = 1; i < nums.size() ; i++){
+    int i = 0;
+    for(int j = 0; j < nums.size() ;j++){
         if(nums[i] != nums[j]){
-            j++;
-            nums[j] = nums[i];
+            i++;
+            nums[i] = nums[j];
         }
     }
-    return j+1;
+    return i+1;
     }
 };
