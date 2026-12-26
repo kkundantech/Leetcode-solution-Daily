@@ -1,21 +1,28 @@
 class Solution {
 public:
-
-    vector<int> twoSum(vector<int>& nums, int target) {
-        vector<int>ans;
+    vector<int> twoSum(vector<int>& numbers, int target) {
+        // TLE - O(N2)
+        // for(int i = 0; i < numbers.size() ; i++){
+        //     for(int j = i+1 ; j< numbers.size() ; j++){
+        //         if(numbers[i] + numbers[j] == target){
+        //             return {i+1,j+1};
+        //         }
+        //     }
+        // }
+        // return {};
+        // NOW WE WILL USE TWO POINTER APPROACH
         int i = 0;
-        int j = nums.size()-1;
+        int j = numbers.size()-1;
         while(i<j){
-            if(nums[i] + nums[j] == target){
-                ans.push_back(i+1);
-                ans.push_back(j+1);
-                break;
-            }else if(nums[i] + nums[j] > target){
+            if(numbers[i] + numbers[j] == target){
+                return {i+1,j+1};
+            }else if(numbers[i] + numbers[j] > target){
                 j--;
             }else{
                 i++;
             }
         }
-        return ans;
+        return {};
+
     }
 };
